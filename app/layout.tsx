@@ -33,7 +33,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.cred2tech.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Sunby Credtech | Cred2Tech - India's #1 MSME Credit Platform",
+    default: "Sunby Credtech | Cred2Tech - India's Leading MSME Credit Platform",
     template: "%s | Sunby Credtech - Cred2Tech",
   },
   description: "Sunby Credtech Private Limited presents Cred2Tech - India's leading MSME credit platform. Sunby Credtech offers instant business loan eligibility checks, Sourcing Partner partner network, and multi-lender matching with leading banks and NBFCs. Bengaluru based fintech company specializing in MSME lending.",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: `https://www.cred2tech.com/`,
     siteName: "Sunby Credtech - Cred2Tech",
-    title: "Sunby Credtech | Cred2Tech - India's #1 MSME Credit Platform",
+    title: "Sunby Credtech | Cred2Tech - India's Leading MSME Credit Platform",
     description: "Sunby Credtech Private Limited - India's leading MSME credit platform through Cred2Tech. Instant business loan eligibility checks, Sourcing Partner network, multi-lender matching. Bengaluru based fintech.",
     images: [
       {

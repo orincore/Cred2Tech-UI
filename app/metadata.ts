@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sunby Credtech | Cred2Tech - India's #1 MSME Credit Platform",
+  title: "Sunby Credtech | Cred2Tech - India's Leading MSME Credit Platform",
   description: "Sunby Credtech Private Limited - India's leading MSME credit platform via Cred2Tech. Sunby Credtech offers instant business loan eligibility checks, Sourcing Partner partner network, and multi-lender matching with 50+ leading banks and NBFCs. Bengaluru based fintech company specializing in MSME lending solutions.",
   keywords: [
     "Sunby Credtech", "Sunby Credtech Private Limited", "Cred2Tech", "Credtech",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Sunby Credtech - Cred2Tech",
-    title: "Sunby Credtech | Cred2Tech - India's #1 MSME Credit Platform",
+    title: "Sunby Credtech | Cred2Tech - India's Leading MSME Credit Platform",
     description: "India's leading MSME credit platform by Sunby Credtech. Instant business loan eligibility checks, Sourcing Partner network, multi-lender matching with 50+ banks and NBFCs.",
     images: [
       {
