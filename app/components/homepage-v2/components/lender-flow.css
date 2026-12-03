@@ -53,8 +53,8 @@
   position: relative;
   text-align: center;
   flex: 0 0 auto;
-  padding-top: clamp(4px, 1.5vh, 14px);
-  padding-bottom: clamp(4px, 1.2vh, 12px);
+  padding-top: clamp(2px, 0.8vh, 8px);
+  padding-bottom: clamp(2px, 0.6vh, 6px);
 }
 
 .lf__title {
@@ -121,12 +121,19 @@
 /* ── Step cards row ──
    This row is the flexible middle: it takes whatever height is left over
    after the head/help/base blocks claim their (small, ~fixed) space, and
-   each card stretches to fill it via grid's default align-items: stretch. */
+   each card stretches to fill it via grid's default align-items: stretch.
+   A second, auto-sized row holds .lf__watch-cta under the step-2 column
+   only; the cards row keeps using the fractional remainder (minmax(0, 1fr))
+   so that row quietly cedes whatever height the CTA row needs. The cards/
+   arrows have no explicit placement and auto-flow into row 1 (which has
+   exactly 5 column tracks for exactly 5 of them); only the CTA is placed
+   explicitly, into row 2. */
 .lf__steps {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
   grid-template-columns: 1fr 36px 1.3fr 36px 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
   gap: 10px;
   align-items: stretch;
 }
@@ -552,6 +559,53 @@
 .lf__arrow--blue { color: var(--lf-blue-bright); }
 .lf__arrow--green { color: var(--lf-green); }
 
+/* ── Watch case study CTA ──
+   A big button that sits outside the cards but is placed, via explicit
+   grid coordinates, directly under the step-2 card's own column only
+   (not spanning all three) — see .lf__steps' grid-template-rows. */
+.lf__watch-cta {
+  grid-column: 3;
+  grid-row: 2;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 22px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--lf-blue-bright), var(--lf-blue));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 14px 30px -12px rgba(43, 98, 233, 0.55);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.lf__watch-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px -12px rgba(43, 98, 233, 0.65);
+}
+
+.lf__watch-cta-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--lf-blue-bright);
+  flex-shrink: 0;
+}
+
+.lf__watch-cta-icon svg {
+  width: 13px;
+  height: 13px;
+  margin-left: 1px;
+}
+
 /* ── How It Helps Everyone ── */
 .lf__help {
   position: relative;
@@ -827,6 +881,13 @@
 
   .lf__steps {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .lf__watch-cta {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 4px 0 0;
   }
 
   .lf__card {
@@ -877,6 +938,11 @@
 @media (max-width: 640px) {
   .lf {
     padding-top: 36px;
+  }
+
+  .lf__watch-cta {
+    font-size: 13.5px;
+    padding: 12px 16px;
   }
 
   .lf__help {

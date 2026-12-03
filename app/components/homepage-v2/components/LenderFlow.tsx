@@ -37,6 +37,8 @@ const HELP = [
   },
 ];
 
+const CASE_STUDY_VIDEO_URL = 'https://www.youtube.com/watch?v=3kmDuFSyaEM';
+
 export function LenderFlow() {
   return (
     <section id="lender-flow" className="lf">
@@ -103,6 +105,19 @@ export function LenderFlow() {
               ))}
             </ul>
           </article>
+
+          <a
+            href={CASE_STUDY_VIDEO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lf__watch-cta"
+            aria-label="Watch case study video on YouTube"
+          >
+            <span className="lf__watch-cta-icon" aria-hidden="true">
+              <PlaySm />
+            </span>
+            Case Walkthrough Video
+          </a>
 
           <span className="lf__arrow lf__arrow--green" aria-hidden="true">
             <ArrowGlyph />
@@ -308,6 +323,14 @@ function BureauIcon() {
       <circle cx="12" cy="12.5" r="8" />
       <path d="M12 12.5 15.8 9" />
       <circle cx="12" cy="12.5" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PlaySm() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5-11-6.5Z" />
     </svg>
   );
 }
